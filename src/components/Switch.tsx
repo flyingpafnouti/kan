@@ -14,7 +14,7 @@ export function ModeSwitch({ label, value, onChange }: { label: string; value: M
   )
 }
 
-/** Small two-way switch, discreet enough to sit beside a note. */
+/** Small segmented switch, discreet enough to sit beside a note. */
 export function Switch<T extends string>({
   label,
   options,

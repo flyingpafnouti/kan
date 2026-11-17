@@ -354,8 +354,9 @@ export function NoteSheet({ note, startEditing, projects, onSave, onKind, onDele
             </div>
           )}
         </div>
+        {/* On a narrow phone, To issue and Close wrap to a second row rather than crushing the menu. */}
         {!full && (
-          <div className="flex items-center gap-2 border-t border-neutral-100 px-5 py-4 dark:border-neutral-800">
+          <div className="flex flex-wrap items-center gap-2 border-t border-neutral-100 px-5 py-4 dark:border-neutral-800">
             <button
               onClick={() => {
                 if (!confirmDelete) return setConfirmDelete(true)
@@ -367,33 +368,35 @@ export function NoteSheet({ note, startEditing, projects, onSave, onKind, onDele
               {confirmDelete ? 'Confirm deletion' : 'Delete'}
             </button>
             <KindSwitch value={note.kind ?? 'pro'} onChange={onKind} />
-            {projects && projects.length > 0 && (
-              <select
-                value=""
-                disabled={!body.trim() || uploading > 0}
-                onChange={(e) => {
-                  end()
-                  onToIssue(e.target.value, body)
-                }}
-                aria-label="Make it an issue"
-                className="ml-auto min-w-0 max-w-44 truncate rounded-xl bg-transparent py-1.5 pr-2 pl-3 font-medium text-accent ring-1 ring-accent/40 outline-none disabled:opacity-30"
-              >
-                <option value="" disabled>
-                  To issue…
-                </option>
-                {projects.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
+            <div className="ml-auto flex items-center gap-2">
+              {projects && projects.length > 0 && (
+                <select
+                  value=""
+                  disabled={!body.trim() || uploading > 0}
+                  onChange={(e) => {
+                    end()
+                    onToIssue(e.target.value, body)
+                  }}
+                  aria-label="Make it an issue"
+                  className="min-w-28 max-w-44 truncate rounded-xl bg-transparent py-1.5 pr-2 pl-3 font-medium text-accent ring-1 ring-accent/40 outline-none disabled:opacity-30"
+                >
+                  <option value="" disabled>
+                    To issue…
                   </option>
-                ))}
-              </select>
-            )}
-            <button
-              onClick={close}
-              className={`${projects?.length ? '' : 'ml-auto'} shrink-0 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-neutral-900`}
-            >
-              Close
-            </button>
+                  {projects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <button
+                onClick={close}
+                className="shrink-0 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-neutral-900"
+              >
+                Close
+              </button>
+            </div>
           </div>
         )}
         {!full && <SheetGrip {...sheetSize} />}

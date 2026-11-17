@@ -1,11 +1,12 @@
-import type { NoteKind } from './types'
+import { NOTE_KINDS, type NoteKind } from './types'
 
 const VIEW_KEY = 'notes-view'
 
 /** Type of notes shown, kept on this device. */
 export function storedNotesView(): NoteKind {
   try {
-    return localStorage.getItem(VIEW_KEY) === 'perso' ? 'perso' : 'pro'
+    const stored = localStorage.getItem(VIEW_KEY)
+    return NOTE_KINDS.find((k) => k.id === stored)?.id ?? 'pro'
   } catch {
     return 'pro'
   }

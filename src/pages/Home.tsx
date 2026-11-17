@@ -8,7 +8,7 @@ import { Notes } from './Notes'
 import { Projects } from './Projects'
 
 /** Swipe order: projects, then each type of notes. */
-const STOPS = ['projects', 'pro', 'perso'] as const
+const STOPS = ['projects', 'pro', 'perso', 'lessons'] as const
 
 /** The two home pages: on a touch screen a horizontal swipe walks through STOPS, the header staying in place. */
 export function Home({ current }: { current: 'projects' | 'notes' }) {

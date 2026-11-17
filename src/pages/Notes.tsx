@@ -23,7 +23,7 @@ const SHORT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short',
 
 /**
  * Loose ideas, newest first. Typed in the field on top, or dictated: each transcript becomes its own note.
- * A note can then be turned into an issue of a project. The page shows one type of note, pro or perso, and new
+ * A note can then be turned into an issue of a project. The page shows one type of note, pro, perso or lessons, and new
  * notes take that type.
  */
 export function Notes({

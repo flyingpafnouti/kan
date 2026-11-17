@@ -73,11 +73,12 @@ export interface Issue {
 }
 
 /** Loose idea, not tied to a project; can become an issue. */
-export type NoteKind = 'pro' | 'perso'
+export type NoteKind = 'pro' | 'perso' | 'lessons'
 
 export const NOTE_KINDS: { id: NoteKind; label: string }[] = [
   { id: 'pro', label: 'Pro' },
   { id: 'perso', label: 'Perso' },
+  { id: 'lessons', label: 'Lessons' },
 ]
 
 /** Longest note body the server accepts (check on notes.body, migration 015). */
