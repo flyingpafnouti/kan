@@ -13,8 +13,12 @@ export default defineConfig({
       output: {
         // Two lazy loads go apart, out of the precache (see runtimeCaching below): MathJax with its glyph
         // ranges (~10 MB), and Mermaid with its diagram types (~6 MB). highlight.js is small enough to stay in.
+        // The entry imports the rolldown runtime chunk statically: it must stay precached, or after a background
+        // update the app opens blank offline (new index precached, its runtime chunk in no cache).
         chunkFileNames: (chunk) =>
-          chunk.moduleIds.some((id) => /\/node_modules\/(minisearch|chrono-node)\/|\/src\/lib\/hybrid/.test(id))
+          chunk.name === 'rolldown-runtime'
+            ? 'assets/[name]-[hash].js'
+            : chunk.moduleIds.some((id) => /\/node_modules\/(minisearch|chrono-node)\/|\/src\/lib\/hybrid/.test(id))
             ? 'assets/search/[name]-[hash].js'
             : chunk.moduleIds.some((id) => id.includes('/node_modules/highlight.js/'))
             ? 'assets/[name]-[hash].js'
