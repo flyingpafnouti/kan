@@ -5,6 +5,9 @@ import { lastProject } from './lib/router'
 import './index.css'
 import './lib/theme'
 
+// MathJax used to be cached at first use; it is precached now, so this copy only takes space.
+if ('caches' in window) caches.delete('mathjax').catch(() => {})
+
 // Reopen the last project when the app starts without an explicit route.
 if (!location.hash || location.hash === '#') {
   const last = lastProject()

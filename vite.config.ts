@@ -11,8 +11,9 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // Two lazy loads go apart, out of the precache (see runtimeCaching below): MathJax with its glyph
-        // ranges (~10 MB), and Mermaid with its diagram types (~6 MB). highlight.js is small enough to stay in.
+        // Two lazy loads go apart: MathJax with its glyph ranges (~11 MB, 3.6 MB gzipped), precached so that math
+        // renders offline even on a device that never showed a formula, and Mermaid with its diagram types (~6 MB),
+        // left out of the precache (see runtimeCaching below). highlight.js is small enough to stay in.
         // The entry imports the rolldown runtime chunk statically: it must stay precached, or after a background
         // update the app opens blank offline (new index precached, its runtime chunk in no cache).
         chunkFileNames: (chunk) =>
@@ -36,14 +37,12 @@ export default defineConfig({
       includeAssets: ['icons/icon.svg'],
       workbox: {
         // The hybrid search, its worker and their 27 MB runtime are for computers: phones must not download them.
-        globIgnores: ['assets/mathjax/**', 'assets/mermaid/**', 'assets/search/**', 'assets/embed.worker-*', 'assets/*.wasm'],
-        // Hashed names never change: cached at first use, math then renders offline.
+        globIgnores: ['assets/mermaid/**', 'assets/search/**', 'assets/embed.worker-*', 'assets/*.wasm'],
+        // The largest MathJax chunk is ~1.4 MB, close to the 2 MiB default: a chunk over the limit would be skipped
+        // with a mere warning, and math would then fail offline.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // Hashed names never change: cached at first use, diagrams then render offline.
         runtimeCaching: [
-          {
-            urlPattern: /\/assets\/mathjax\//,
-            handler: 'CacheFirst',
-            options: { cacheName: 'mathjax', expiration: { maxEntries: 100 } },
-          },
           {
             urlPattern: /\/assets\/mermaid\//,
             handler: 'CacheFirst',
