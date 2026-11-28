@@ -9,7 +9,7 @@ import { readCache, writeCache } from '../lib/cache'
 import { enqueue, onReject, overlay, overlayRow } from '../lib/outbox'
 import { reloadOnRejoin, useRefetchOnFocus } from './useRefetchOnFocus'
 
-const COLUMNS = 'id, project_id, title, body, status, priority, position, created_at, updated_at, updated_by, done_at, parent_id'
+export const ISSUE_COLUMNS = 'id, project_id, title, body, status, priority, position, created_at, updated_at, updated_by, done_at, parent_id'
 
 /** Position on top of the project's "To do", from what this device has cached (0 when nothing is). */
 export function topOfTodo(projectId: string) {
@@ -33,7 +33,7 @@ export function useIssues(projectId: string | null) {
   current.current = issues
 
   const load = useCallback(async () => {
-    const query = supabase.from('issues').select(COLUMNS)
+    const query = supabase.from('issues').select(ISSUE_COLUMNS)
     const { data, error } = (await hasSession())
       ? await (projectId ? query.eq('project_id', projectId) : query)
       : { data: null, error: true }

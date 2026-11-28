@@ -1,5 +1,7 @@
 /** Last known state, so the app opens with data even without network. */
 
+import { toast } from './toast'
+
 const PREFIX = 'cache-v1:'
 
 export function readCache<T>(key: string): T | null {
@@ -11,11 +13,17 @@ export function readCache<T>(key: string): T | null {
   }
 }
 
+let warned = false
+
 export function writeCache(key: string, value: unknown) {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value))
-  } catch {
-    /* quota or storage unavailable */
+  } catch (err) {
+    // Silent, a full storage would leave an outdated copy for offline use.
+    if (!warned && err instanceof DOMException && err.name === 'QuotaExceededError') {
+      warned = true
+      toast('Storage full: the offline copy is incomplete', { duration: 6000 })
+    }
   }
 }
 

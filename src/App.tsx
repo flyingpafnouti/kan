@@ -4,6 +4,7 @@ import { configured, hasStoredSession, supabase } from './lib/supabase'
 import { mfaPending } from './lib/mfa'
 import { useRoute } from './lib/router'
 import { useSyncStatus } from './hooks/useSyncStatus'
+import { useOfflineCopy } from './hooks/useOfflineCopy'
 import { Login } from './pages/Login'
 import { MfaGate } from './pages/MfaGate'
 import { Home } from './pages/Home'
@@ -18,6 +19,7 @@ export function App() {
   const [, recheckMfa] = useReducer((n: number) => n + 1, 0)
   const { online } = useSyncStatus()
   const route = useRoute()
+  useOfflineCopy(configured && signedIn === true)
 
   useEffect(() => {
     // Offline with an expired access token, getSession fails to refresh and reports no session,

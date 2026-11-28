@@ -40,6 +40,22 @@ function withLocalCounts(rows: ProjectRow[]): ProjectRow[] {
 export const byLastChange = (a: Project, b: Project) =>
   (b.updated_at ?? b.created_at).localeCompare(a.updated_at ?? a.created_at)
 
+/** Projects with their open issue and member counts, as the server has them; null when it cannot be reached. */
+export async function fetchProjects(): Promise<ProjectRow[] | null> {
+  const { data, error } = await supabase
+    .from('projects')
+    .select('id, name, position, created_at, updated_at, invite_token, issues(count), project_members(count)')
+    .neq('issues.status', 'done')
+    .order('position')
+  if (error) return null
+  const count = (x: unknown) => (x as { count: number }[])[0]?.count
+  return data.map(({ issues, project_members, ...p }) => ({
+    ...p,
+    open: count(issues) ?? 0,
+    members: count(project_members) ?? 1,
+  }))
+}
+
 export function useProjects() {
   const [projects, setProjects] = useState<ProjectRow[] | null>(() => {
     const cached = readCache<ProjectRow[]>('projects')
@@ -48,19 +64,8 @@ export function useProjects() {
   const timer = useRef<number>(undefined)
 
   const load = useCallback(async () => {
-    if (!(await hasSession())) return setProjects((ps) => ps ?? [])
-    const { data, error } = await supabase
-      .from('projects')
-      .select('id, name, position, created_at, updated_at, invite_token, issues(count), project_members(count)')
-      .neq('issues.status', 'done')
-      .order('position')
-    if (error) return setProjects((ps) => ps ?? [])
-    const count = (x: unknown) => (x as { count: number }[])[0]?.count
-    const rows = data.map(({ issues, project_members, ...p }) => ({
-      ...p,
-      open: count(issues) ?? 0,
-      members: count(project_members) ?? 1,
-    }))
+    const rows = (await hasSession()) ? await fetchProjects() : null
+    if (!rows) return setProjects((ps) => ps ?? [])
     const merged = overlay('projects', rows).map(withDefaults)
     // Server counts are fresher, unless local edits are still waiting to be sent.
     setProjects(pendingCount() ? withLocalCounts(merged) : merged)

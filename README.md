@@ -58,6 +58,8 @@ Ouvrir l'URL GitHub Pages, se connecter, puis :
 
 L'application s'ouvre alors en plein écran sur le dernier projet consulté.
 
+Hors ligne, y compris après un redémarrage du téléphone, elle s'ouvre sur le dernier état vu avec une connexion. Tant que le réseau est là, elle garde une copie locale de tous les projets, issues et notes : au démarrage, au retour dans l'application (au plus toutes les 2 minutes), toutes les 10 minutes si elle reste ouverte et au retour du réseau. Une page jamais ouverte sur l'appareil est donc aussi disponible. Les modifications faites hors ligne partent au retour du réseau. Installée, elle demande au navigateur de ne pas effacer son stockage quand la place manque. L'ouvrir par l'icône de l'écran d'accueil, ou par l'URL avec la barre finale (`/kan/`) : sans elle, l'adresse sort du périmètre du service worker et ne s'ouvre pas hors ligne. Les images, formules et diagrammes ne sont disponibles hors ligne que s'ils ont déjà été affichés sur l'appareil, et une mise à jour de l'application peut demander de recharger formules et diagrammes une fois en ligne.
+
 ## Utilisation
 
 - PC : taper au clavier n'importe où sur le tableau commence une nouvelle issue, glisser-déposer entre colonnes. `/` ouvre la recherche, Échap ferme la fiche ou revient aux projets ; Retour arrière revient aussi aux projets.

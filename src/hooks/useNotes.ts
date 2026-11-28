@@ -10,7 +10,7 @@ import { enqueue, onReject, overlay, overlayRow } from '../lib/outbox'
 import { reloadOnRejoin, useRefetchOnFocus } from './useRefetchOnFocus'
 import { topOfTodo } from './useIssues'
 
-const COLUMNS = 'id, body, kind, created_at, updated_at'
+export const NOTE_COLUMNS = 'id, body, kind, created_at, updated_at'
 
 /**
  * Issue drafted from a note: the first line, or the first sentence of a dictated paragraph, becomes the title
@@ -36,7 +36,7 @@ export function useNotes() {
 
   const load = useCallback(async () => {
     const { data, error } = (await hasSession())
-      ? await supabase.from('notes').select(COLUMNS)
+      ? await supabase.from('notes').select(NOTE_COLUMNS)
       : { data: null, error: true }
     // Offline: keep the cached state.
     if (error || !data) return setList((l) => l ?? overlay('notes', []))
